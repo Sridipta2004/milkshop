@@ -10,8 +10,14 @@ function SellerDashboard() {
   });
 
   const addMilk = async () => {
-    await api.post("/products/add", milk);
-    alert("Milk added successfully");
+    try {
+      await api.post("/products/add", milk);
+      alert("Milk added successfully");
+      setMilk({ milkName: "", description: "", price: "", source: "" });
+    } catch (err) {
+      console.error(err);
+      alert(err.response?.data?.message || "Failed to add milk");
+    }
   };
 
   return (
