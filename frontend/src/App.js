@@ -6,10 +6,11 @@ import CustomerDashboard from "./pages/CustomerDashboard";
 import Bill from "./pages/Bill";
 import "./App.css";
 
-const isLoggedIn = () => localStorage.getItem("token");
-const getRole = () => localStorage.getItem("role");
+
 
 function App() {
+  const isLoggedIn = () => localStorage.getItem("token");
+  const getRole = () => localStorage.getItem("role");
   return (
     <BrowserRouter>
       <Routes>

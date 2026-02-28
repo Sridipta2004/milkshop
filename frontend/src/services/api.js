@@ -4,10 +4,11 @@ const api = axios.create({
   baseURL: "http://localhost:5000/api"
 });
 
-api.interceptors.request.use((config) => {
+// attach token from localStorage for every request if available
+api.interceptors.request.use(config => {
   const token = localStorage.getItem("token");
   if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
+    config.headers.authorization = token;
   }
   return config;
 });

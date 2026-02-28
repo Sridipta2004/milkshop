@@ -13,10 +13,12 @@ function SellerDashboard() {
 
   const addMilk = async () => {
     try {
-      await api.post("/products", milk);
+      await api.post("/products/add", milk);
       alert("Milk added successfully");
-    } catch (error) {
-      alert("Failed to add milk");
+      setMilk({ milkName: "", description: "", price: "", source: "" });
+    } catch (err) {
+      console.error(err);
+      alert(err.response?.data?.message || "Failed to add milk");
     }
   };
 
@@ -30,10 +32,26 @@ function SellerDashboard() {
     <div className="container">
       <h2 className="neon">Seller Dashboard</h2>
 
-      <input placeholder="Milk Name" onChange={e => setMilk({...milk, milkName: e.target.value})} />
-      <input placeholder="Description" onChange={e => setMilk({...milk, description: e.target.value})} />
-      <input placeholder="Price" onChange={e => setMilk({...milk, price: e.target.value})} />
-      <input placeholder="Source" onChange={e => setMilk({...milk, source: e.target.value})} />
+      <input
+        placeholder="Milk Name"
+        value={milk.milkName}
+        onChange={e => setMilk({...milk, milkName: e.target.value})}
+      />
+      <input
+        placeholder="Description"
+        value={milk.description}
+        onChange={e => setMilk({...milk, description: e.target.value})}
+      />
+      <input
+        placeholder="Price"
+        value={milk.price}
+        onChange={e => setMilk({...milk, price: e.target.value})}
+      />
+      <input
+        placeholder="Source"
+        value={milk.source}
+        onChange={e => setMilk({...milk, source: e.target.value})}
+      />
 
       <button onClick={addMilk}>Add Milk</button>
       <button onClick={logout} style={{ marginTop: "10px", background: "linear-gradient(135deg, #ff006e, #ef476f)" }}>Logout</button>
