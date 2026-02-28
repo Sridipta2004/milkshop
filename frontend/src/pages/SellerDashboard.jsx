@@ -1,7 +1,9 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import api from "../services/api";
 
 function SellerDashboard() {
+  const navigate = useNavigate();
   const [milk, setMilk] = useState({
     milkName: "",
     description: "",
@@ -20,16 +22,39 @@ function SellerDashboard() {
     }
   };
 
-  return (
-    <div>
-      <h2>Seller Dashboard</h2>
+  const logout = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("role");
+    navigate("/login");
+  };
 
-      <input placeholder="Milk Name" onChange={e => setMilk({...milk, milkName: e.target.value})} />
-      <input placeholder="Description" onChange={e => setMilk({...milk, description: e.target.value})} />
-      <input placeholder="Price" onChange={e => setMilk({...milk, price: e.target.value})} />
-      <input placeholder="Source" onChange={e => setMilk({...milk, source: e.target.value})} />
+  return (
+    <div className="container">
+      <h2 className="neon">Seller Dashboard</h2>
+
+      <input
+        placeholder="Milk Name"
+        value={milk.milkName}
+        onChange={e => setMilk({...milk, milkName: e.target.value})}
+      />
+      <input
+        placeholder="Description"
+        value={milk.description}
+        onChange={e => setMilk({...milk, description: e.target.value})}
+      />
+      <input
+        placeholder="Price"
+        value={milk.price}
+        onChange={e => setMilk({...milk, price: e.target.value})}
+      />
+      <input
+        placeholder="Source"
+        value={milk.source}
+        onChange={e => setMilk({...milk, source: e.target.value})}
+      />
 
       <button onClick={addMilk}>Add Milk</button>
+      <button onClick={logout} style={{ marginTop: "10px", background: "linear-gradient(135deg, #ff006e, #ef476f)" }}>Logout</button>
     </div>
   );
 }
